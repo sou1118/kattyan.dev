@@ -23,6 +23,8 @@
     "@astrojs/compiler-rs": "0.5.2",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.3",
+    "beautiful-mermaid": "1.1.3",
+    "hast-util-from-html": "2.0.3",
     "katex": "0.19.1",
     "oxfmt": "0.75.0",
     "oxlint": "1.90.0",
@@ -36,6 +38,7 @@
     "textlint": "15.8.0",
     "textlint-filter-rule-comments": "1.3.0",
     "textlint-plugin-mdx": "1.1.0",
-    "textlint-rule-preset-ja-technical-writing": "12.0.2"
+    "textlint-rule-preset-ja-technical-writing": "12.0.2",
+    "unist-util-visit": "5.2.0"
   }
 }

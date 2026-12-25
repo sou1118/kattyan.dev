@@ -7,6 +7,8 @@ import rehypeKatex from "rehype-katex";
 import remarkLinkCard from "remark-link-card-plus";
 import remarkMath from "remark-math";
 
+import rehypeMermaid from "./src/rehype-mermaid.mjs";
+
 export default defineConfig({
   site: "https://kattyan.dev",
   markdown: {
@@ -22,9 +24,9 @@ export default defineConfig({
           },
         ],
       ],
-      rehypePlugins: [rehypeKatex],
+      rehypePlugins: [rehypeKatex, rehypeMermaid],
     }),
-    syntaxHighlight: "shiki",
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
     shikiConfig: {
       themes: {
         light: "github-light",
