@@ -3,12 +3,13 @@ interface Props {
   date: Date;
   class?: string;
   showTime?: boolean;
+  itemprop?: string;
 }
 
-const { date, class: className, showTime = false } = Astro.props;
+const { date, class: className, showTime = false, itemprop } = Astro.props;
 ---
 
-<time datetime={date.toISOString()} class={className}>
+<time datetime={date.toISOString()} class={className} itemprop={itemprop}>
   {date.toLocaleDateString("ja-jp", {
     year: "numeric",
     month: "long",

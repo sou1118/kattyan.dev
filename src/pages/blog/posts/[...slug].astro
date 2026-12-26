@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 
+import ArticleTable from "../../../components/ArticleTable.astro";
 import BlogPost from "../../../layouts/BlogPost.astro";
 
 export async function getStaticPaths() {
@@ -18,5 +19,5 @@ const { Content } = await render(post);
 ---
 
 <BlogPost data={post.data} slug={post.id}>
-  <Content />
+  <Content components={{ table: ArticleTable }} />
 </BlogPost>

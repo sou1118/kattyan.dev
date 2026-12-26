@@ -91,22 +91,41 @@
     @apply transition-colors no-underline hover:text-primary;
   }
 
-  /* Improved table styles */
-  .prose table {
-    @apply w-full;
+  .prose :is(p, li, h2, h3, h4) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@layer components {
+  /* タグ名をひとまとまりにして、折り返すときは各行の長さをそろえる。 */
+  .tag-list {
+    @apply min-w-0 text-balance leading-none;
   }
 
-  .prose thead {
-    @apply bg-muted;
-  }
-
-  .prose th,
-  .prose td {
-    @apply p-2 border;
+  .tag-list > * {
+    @apply my-0.75 me-1.5 inline-block w-max max-w-full align-top wrap-anywhere last:me-0 sm:me-2;
   }
 }
 
 @layer utilities {
+  .prose .table-scroll table {
+    @apply m-0 w-full;
+    font-size: clamp(0.8125rem, 4.5cqi, 0.875rem);
+  }
+
+  .prose .table-scroll :is(th, td) {
+    padding: 0.625rem clamp(0.1875rem, 7cqi - 1rem, 1rem);
+    vertical-align: middle;
+  }
+
+  .prose .table-scroll th {
+    @apply bg-muted whitespace-nowrap;
+  }
+
+  .prose .table-scroll :is(th, td) + :is(th, td) {
+    @apply border-l;
+  }
+
   /* Link Card styles */
   .prose .remark-link-card-plus__container {
     @apply my-8;
@@ -117,7 +136,7 @@
   }
 
   .prose .remark-link-card-plus__main {
-    @apply flex-1 p-4 flex flex-col justify-between min-w-0;
+    @apply flex-1 p-3 sm:p-4 flex flex-col justify-between min-w-0;
   }
 
   .prose .remark-link-card-plus__content {
@@ -125,11 +144,11 @@
   }
 
   .prose .remark-link-card-plus__title {
-    @apply text-lg font-semibold leading-tight text-foreground line-clamp-2 m-0;
+    @apply text-base sm:text-lg font-semibold leading-snug text-foreground line-clamp-2 wrap-anywhere m-0;
   }
 
   .prose .remark-link-card-plus__description {
-    @apply text-sm text-muted-foreground line-clamp-2 m-0;
+    @apply text-sm text-muted-foreground line-clamp-2 wrap-anywhere m-0;
   }
 
   .prose .remark-link-card-plus__meta {
@@ -137,15 +156,15 @@
   }
 
   .prose .remark-link-card-plus__favicon {
-    @apply w-4 h-4 m-0;
+    @apply w-4 h-4 shrink-0 m-0;
   }
 
   .prose .remark-link-card-plus__url {
-    @apply text-sm text-muted-foreground;
+    @apply truncate text-sm text-muted-foreground;
   }
 
   .prose .remark-link-card-plus__thumbnail {
-    @apply w-48 flex-shrink-0;
+    @apply w-[30%] max-w-48 shrink-0;
   }
 
   .prose .remark-link-card-plus__image {

@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import FormattedDate from "./FormattedDate.astro";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  activeTag?: string;
+  latest?: boolean;
+}
+
+const { post, activeTag, latest = false } = Astro.props;
+const { title, description, emoji, tags, pubDate } = post.data;
+const Heading = latest ? "h3" : "h2";
+---
+
+<a
+  href={`/blog/${post.id}`}
+  class="block min-w-0 rounded-lg border bg-card transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2"
+>
+  <article
+    lang="ja"
+    class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2.5 p-4 sm:p-6"
+  >
+    <Heading class="w-full text-[clamp(1.125rem,5.7vw,1.25rem)] leading-snug font-semibold tracking-tight text-balance wrap-anywhere [word-break:auto-phrase] sm:text-2xl">
+      {emoji && (
+        <span class="mr-2 inline-block" transition:name={`emoji-${post.id}`}>
+          {emoji}
+        </span>
+      )}
+      {title}
+    </Heading>
+    <p class="w-full text-[0.9375rem] leading-relaxed text-muted-foreground text-pretty wrap-anywhere sm:text-base">
+      {description}
+    </p>
+    {!latest && tags.length > 0 && (
+      <div class="tag-list">
+        {tags.map((tag) => (
+          <span
+            class:list={[
+              "rounded-md px-1.5 py-1 text-[0.8125rem] leading-4 font-medium sm:px-2 sm:text-sm",
+              tag === activeTag
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted",
+            ]}
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+    )}
+    <FormattedDate
+      date={pubDate}
+      class="order-first text-[0.8125rem] whitespace-nowrap text-muted-foreground sm:order-last sm:text-sm"
+      showTime={!latest && !activeTag}
+    />
+  </article>
+</a>

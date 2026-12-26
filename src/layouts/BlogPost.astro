@@ -19,11 +19,7 @@ const ogImage = `/og/${slug.replace("posts/", "")}.png`;
   image={ogImage}
   ogType="article"
 >
-  <article
-    class="prose prose-warm dark:prose-invert max-w-none"
-    itemscope
-    itemtype="http://schema.org/BlogPosting"
-  >
+  <article lang="ja" itemscope itemtype="http://schema.org/BlogPosting">
     <div class="mb-8">
       {heroImage && (
         <img
@@ -35,42 +31,37 @@ const ogImage = `/og/${slug.replace("posts/", "")}.png`;
         />
       )}
       <div class="space-y-4">
-        <div class="flex items-center gap-2">
+        <h1
+          class="text-[clamp(1.25rem,6.6vw,1.625rem)] leading-snug font-bold text-balance wrap-anywhere [word-break:auto-phrase] sm:text-4xl sm:leading-tight lg:text-5xl"
+          itemprop="headline"
+        >
           {emoji && (
-            <span class="text-4xl" transition:name={`emoji-${slug}`}>
+            <span class="mr-2 inline-block" transition:name={`emoji-${slug}`}>
               {emoji}
             </span>
           )}
-          <h1
-            class="text-4xl font-bold leading-tight lg:text-5xl my-0"
-            itemprop="headline"
-          >
-            {title}
-          </h1>
-        </div>
-        <div class="flex gap-2 text-sm text-muted-foreground">
-          <time itemprop="datePublished" datetime={pubDate.toISOString()}>
-            <FormattedDate date={pubDate} />
-          </time>
+          {title}
+        </h1>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
+          <FormattedDate date={pubDate} itemprop="datePublished" />
           {updatedDate && (
-            <>
-              <span>•</span>
-              <span>
-                更新:{" "}
-                <time
-                  itemprop="dateModified"
-                  datetime={updatedDate.toISOString()}
-                >
-                  <FormattedDate date={updatedDate} showTime={true} />
-                </time>
-              </span>
-            </>
+            <span class="whitespace-nowrap">
+              更新:{" "}
+              <FormattedDate
+                date={updatedDate}
+                itemprop="dateModified"
+                showTime
+              />
+            </span>
           )}
         </div>
         <meta itemprop="description" content={description} />
       </div>
     </div>
-    <div itemprop="articleBody">
+    <div
+      class="prose prose-warm max-w-none dark:prose-invert"
+      itemprop="articleBody"
+    >
       <slot />
     </div>
   </article>

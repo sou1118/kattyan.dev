@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 
-import FormattedDate from "../../components/FormattedDate.astro";
 import Pagination from "../../components/Pagination.astro";
+import PostCard from "../../components/PostCard.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 export async function getStaticPaths({ paginate }) {
@@ -25,54 +25,24 @@ const tags = [...new Set(allPosts.flatMap((post) => post.data.tags))];
   <div class="space-y-8">
     <div class="space-y-4">
       <h1 class="text-4xl font-bold">Blog</h1>
-      <p class="text-xl text-muted-foreground">
+      <p class="text-base text-pretty text-muted-foreground sm:text-xl">
         Thoughts, ideas, and technical writings
       </p>
     </div>
     <!-- Tags filter -->
-    <div class="flex flex-wrap gap-2">
+    <nav class="tag-list" aria-label="タグで記事を絞り込む">
       {tags.map((tag) => (
         <a
           href={`/blog/tag/${tag}`}
-          class="inline-flex items-center rounded-md bg-muted px-3 py-1 text-sm font-medium ring-1 ring-inset ring-muted-foreground/10 hover:bg-muted/70"
+          class="rounded-md bg-muted px-2.5 py-1.5 text-[0.8125rem] leading-5 font-medium ring-1 ring-inset ring-muted-foreground/10 hover:bg-muted/70 sm:px-3 sm:text-sm"
         >
           {tag}
         </a>
       ))}
-    </div>
-    <div class="grid gap-4">
+    </nav>
+    <div class="grid grid-cols-1 gap-4">
       {posts.map((post) => (
-        <a href={`/blog/${post.id}`} class="no-underline group">
-          <article class="rounded-lg border bg-card p-6 transition-colors hover:bg-muted/50">
-            <div class="flex flex-col space-y-2">
-              <div class="flex items-center gap-2">
-                {post.data.emoji && (
-                  <span class="text-2xl">{post.data.emoji}</span>
-                )}
-                <h2 class="text-2xl font-semibold tracking-tight">
-                  {post.data.title}
-                </h2>
-              </div>
-              <p class="text-muted-foreground">{post.data.description}</p>
-              <div class="flex justify-between items-center">
-                {post.data.tags && (
-                  <div class="flex gap-2">
-                    {post.data.tags.map((tag) => (
-                      <span class="inline-flex items-center rounded-md bg-muted px-2 py-1 text-sm font-medium">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                )}
-                <FormattedDate
-                  date={post.data.pubDate}
-                  class="text-sm text-muted-foreground"
-                  showTime={true}
-                />
-              </div>
-            </div>
-          </article>
-        </a>
+        <PostCard post={post} />
       ))}
     </div>
     <Pagination currentPage={currentPage} lastPage={lastPage} />
